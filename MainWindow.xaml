@@ -1,0 +1,63 @@
+<Window x:Class="NaskisApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NaskisApp"
+        mc:Ignorable="d"
+        Title="Наскис — Страховая компания" Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Background}"
+        Icon="logo.ico">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource DeepBlue}" Padding="16,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="36" Height="36" CornerRadius="18" Background="{StaticResource Teal}" VerticalAlignment="Center">
+                        <TextBlock Text="Н" FontSize="20" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Наскис" FontSize="22" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="1" Text="Страховая компания" FontSize="13" Foreground="#90B4D8" VerticalAlignment="Center" Margin="16,0,0,0"/>
+
+                <Button Grid.Column="2" Content="ℹ️ О программе" Style="{StaticResource GoldButton}" Click="About_Click" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- TabControl -->
+        <TabControl Grid.Row="1" Style="{StaticResource ModernTabControl}" x:Name="MainTabControl" SelectionChanged="MainTabControl_SelectionChanged">
+            <TabItem Header="👥 Клиенты" Style="{StaticResource ModernTabItem}">
+                <Frame x:Name="ClientsFrame" NavigationUIVisibility="Hidden"/>
+            </TabItem>
+            <TabItem Header="📋 Полисы" Style="{StaticResource ModernTabItem}">
+                <Frame x:Name="PoliciesFrame" NavigationUIVisibility="Hidden"/>
+            </TabItem>
+            <TabItem Header="⚠️ Страховые случаи" Style="{StaticResource ModernTabItem}">
+                <Frame x:Name="CasesFrame" NavigationUIVisibility="Hidden"/>
+            </TabItem>
+            <TabItem Header="💰 Платежи" Style="{StaticResource ModernTabItem}">
+                <Frame x:Name="PaymentsFrame" NavigationUIVisibility="Hidden"/>
+            </TabItem>
+            <TabItem Header="🔐 Пользователи" Style="{StaticResource ModernTabItem}">
+                <Frame x:Name="UsersFrame" NavigationUIVisibility="Hidden"/>
+            </TabItem>
+            <TabItem Header="🛡️ Роли" Style="{StaticResource ModernTabItem}">
+                <Frame x:Name="RolesFrame" NavigationUIVisibility="Hidden"/>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
